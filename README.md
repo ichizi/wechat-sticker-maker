@@ -2,6 +2,8 @@
 
 这是一个专为 Agent 流程设计的 Skill，旨在将设计好的网格拼图（如九宫格、六宫格）高效转换为符合[微信表情开放平台](https://sticker.weixin.qq.com/)提交规范的完整素材包。
 
+[表情包生成提示词参考](https://image2.vip/zh/inspirations/generation-e5ee2271-a1cc-4d3c-b538-41d6ef021501) ，更多也可以自己在灵感广场搜索。
+
 ## 🧩 核心原理
 
 本 Skill 基于 Python 的图像处理库 `Pillow` 构建，核心处理流程如下：
