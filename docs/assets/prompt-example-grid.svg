@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Example 3 by 4 sticker prompt output">
+  <rect width="900" height="1200" rx="24" fill="#2f3032"/>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+    <style>
+      .note{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:44px;font-weight:800;fill:#fff;stroke:#fff;stroke-width:10px;paint-order:stroke;stroke-linejoin:round}
+      .orange{fill:#ff7a2f;stroke:#fff;stroke-width:9px;paint-order:stroke}
+      .pink{fill:#ff76a6;stroke:#fff;stroke-width:9px;paint-order:stroke}
+      .blue{fill:#4596df;stroke:#fff;stroke-width:9px;paint-order:stroke}
+      .green{fill:#7cb947;stroke:#fff;stroke-width:9px;paint-order:stroke}
+    </style>
+  </defs>
+  <g transform="translate(52 58)">
+    <g id="cell">
+      <ellipse cx="95" cy="104" rx="76" ry="86" fill="#ffd8b8" filter="url(#shadow)"/>
+      <circle cx="73" cy="96" r="8" fill="#222"/>
+      <circle cx="116" cy="96" r="8" fill="#222"/>
+      <path d="M76 132 Q96 154 122 132" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+      <path d="M41 60 Q95 10 151 60" fill="none" stroke="#38251c" stroke-width="18" stroke-linecap="round"/>
+      <rect x="28" y="171" width="134" height="42" rx="18" fill="#fff4e8"/>
+    </g>
+    <use href="#cell" x="0" y="0"/>
+    <text x="0" y="78" class="orange">早呀</text>
+
+    <use href="#cell" x="274" y="0"/>
+    <text x="330" y="54" class="pink">爱你</text>
+    <path d="M470 82 C462 60 434 64 438 91 C443 119 475 124 486 151 C494 120 532 112 523 82 C515 56 487 61 470 82Z" fill="#ff7a9f" stroke="#fff" stroke-width="8"/>
+
+    <use href="#cell" x="548" y="0"/>
+    <text x="600" y="58" class="green">收到</text>
+    <path d="M720 150 l36 35 l78 -92" fill="none" stroke="#ffe36d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <use href="#cell" x="0" y="274"/>
+    <text x="-8" y="342" class="blue">委屈</text>
+    <path d="M180 336 q24 32 0 64" fill="none" stroke="#9bd5ff" stroke-width="12" stroke-linecap="round"/>
+
+    <use href="#cell" x="274" y="274"/>
+    <text x="310" y="320" class="green">鼓掌</text>
+    <path d="M510 410 q36 -24 72 0" fill="none" stroke="#ffe36d" stroke-width="12" stroke-linecap="round"/>
+
+    <use href="#cell" x="548" y="274"/>
+    <text x="624" y="324" class="blue">惊呆</text>
+    <path d="M804 320 l18 -24 M828 350 l30 -4 M810 380 l22 25" stroke="#ff9a2e" stroke-width="12" stroke-linecap="round"/>
+
+    <use href="#cell" x="0" y="548"/>
+    <text x="-12" y="628" class="orange">加油</text>
+    <path d="M180 594 l26 -20 M195 646 l34 4" stroke="#ffe36d" stroke-width="12" stroke-linecap="round"/>
+
+    <use href="#cell" x="274" y="548"/>
+    <text x="312" y="606" class="blue">困困</text>
+    <circle cx="575" cy="585" r="16" fill="#8bd0ff" stroke="#fff" stroke-width="7"/>
+    <circle cx="610" cy="552" r="11" fill="#8bd0ff" stroke="#fff" stroke-width="6"/>
+
+    <use href="#cell" x="548" y="548"/>
+    <text x="620" y="604" class="orange">不要</text>
+    <path d="M700 690 l95 -95 M795 690 l-95 -95" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+
+    <use href="#cell" x="0" y="822"/>
+    <text x="-6" y="890" class="green">真棒</text>
+    <path d="M180 910 l34 -56 l32 56z" fill="#ffe36d" stroke="#fff" stroke-width="8"/>
+
+    <use href="#cell" x="274" y="822"/>
+    <text x="320" y="880" class="pink">贴贴</text>
+    <path d="M560 880 C546 858 520 867 522 892 C524 920 556 925 566 948 C575 922 610 915 602 886 C595 862 572 864 560 880Z" fill="#ff7a9f" stroke="#fff" stroke-width="8"/>
+
+    <use href="#cell" x="548" y="822"/>
+    <text x="604" y="878" class="blue">谢谢</text>
+    <path d="M772 860 q34 38 68 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>
