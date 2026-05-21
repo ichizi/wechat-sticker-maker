@@ -27,7 +27,7 @@
 5.  **规范化处理 (Normalization)**:
     *   **主图生成**: 将切片统一缩放至微信要求的 **240x240** 像素，输出为 PNG 格式。
     *   **图标生成**: 同步生成 **50x50** 像素的缩略/聊天页图标。
-    *   **候选素材**: 自动提取第一张表情作为“表情专辑封面”和“聊天页图标”的候选图。
+    *   **候选素材**: 自动生成“表情专辑封面”和“聊天页图标”的候选图。聊天页图标会裁成头脸/上半身，避免把完整表情缩小后文字和装饰糊成噪声。
 
 6.  **元数据脚手架 (Metadata Scaffolding)**:
     *   自动生成 `meta.txt`: 预填充文件列表，留出“含义词”填写位。
@@ -39,6 +39,11 @@
     *   规格固定为 `750x400`，RGB 非透明背景。
     *   默认会尝试只保留横幅表情的人物主体，降低表情文字进入横幅的概率。
     *   可通过 `--banner-items 1,5,10` 指定横幅使用哪些表情，避免选到带文字的表情。
+
+8.  **赞赏素材 (Appreciation Assets)**:
+    *   默认生成 `appreciation_guide.jpg`，规格为 `750x560`，用于选择赞赏金额页面。
+    *   默认生成 `appreciation_thanks.jpg`，规格为 `750x750`，用于赞赏后的答谢页面。
+    *   可通过 `--appreciation-guide-items` 和 `--appreciation-thanks-items` 指定使用哪些表情。
 
 ## � 目录结构
 
@@ -62,6 +67,8 @@ sticker_output/
 ├── preview_checkerboard.jpg# 透明背景预览，用于验收
 ├── detail_banner.png       # 详情页横幅 (750x400, 非透明)
 ├── detail_banner.jpg       # 详情页横幅 (750x400, 非透明)
+├── appreciation_guide.jpg  # 赞赏引导图 (750x560, JPG)
+├── appreciation_thanks.jpg # 赞赏致谢图 (750x750, JPG)
 ├── info.txt                # 专辑信息模板 (名称/简介)
 ├── meta.txt                # 含义词填写表
 ├── main/                   # 表情主图目录 (01.png, 02.png...)
@@ -81,7 +88,7 @@ sticker_output/
 ### 2. 高效工作流
 1.  **触发 Skill**: 让 Agent 处理你的网格拼图。
 2.  **完善信息**: 打开生成的 `meta.txt`，快速填入每个表情的含义（如“收到”、“谢谢”）。打开 `info.txt` 填入专辑名称和简介。
-3.  **最终检查**: 查看 `preview_checkerboard.jpg`、`cover_candidate.png` 和 `chat_icon_candidate.png`。重点看是否串图、头发/身体被切掉、文字被 AI 去底误删。
+3.  **最终检查**: 查看 `preview_checkerboard.jpg`、`cover_candidate.png`、`chat_icon_candidate.png`、`detail_banner.*` 和 `appreciation_*.jpg`。重点看是否串图、头发/身体被切掉、文字被 AI 去底误删，以及聊天页图标是否太复杂。
 4.  **打包上传**: 此时你拥有了上传所需的所有规范素材。
 
 ## ✍️ 上游生成提示词
@@ -164,9 +171,12 @@ python3 scripts/make_stickers.py generated_grid.png \
 *   **平均网格是弱假设**: 它只适合严格设计稿。一旦发现某几张出现相邻内容，根因通常是裁切边界，不要继续调去底参数，先换 `--smart-crop`。
 *   **文字是表情语义主体**: AI 去底把文字吃掉时，结果不合格。带文字表情优先保留文字和白描边。
 *   **黑发和黑底会互相干扰**: 需要闭合轮廓、填洞、小噪点清理，而不是单纯提高阈值。
+*   **聊天页图标不是缩小版表情**: 50x50 在手机上非常小，必须去掉不必要文字和装饰，只保留清晰头脸/上半身。审核拒绝时优先重做 `chat_icon_candidate.png`。
 *   **横幅高级感来自取舍**: 微信详情页横幅不要堆可爱素材。参考官方示例：低饱和背景、少量角色、动作线、一个故事道具，比太阳云朵气球积木更高级。
 *   **自动横幅只是底线**: 脚本默认输出合规横幅，确保不漏素材；它会尝试保人物去文字，但自动识别并不完美，仍要肉眼看是否有文字、是否像机械拼贴。如果表情带字，用 `--banner-items` 指定无字/少字表情。
 *   **横幅规格**: `750x400`，JPG/PNG，非透明背景，避免任何文字，避免白底，文件大于 500KB 会被压缩。
+*   **赞赏图要相关，不要商业化素材堆叠**: 赞赏引导图和致谢图可以保留表情里的相关文字和动作，但不要加金币、二维码、付款按钮等与表情无关的元素。
+*   **赞赏图规格**: `appreciation_guide.jpg` 为 `750x560`，`appreciation_thanks.jpg` 为 `750x750`，都必须是 JPG，文件大于 500KB 会被压缩。
 
 ## 🗣️ 自然语言调用示例
 
@@ -205,8 +215,17 @@ python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --
 # 指定详情页横幅使用第几张表情
 python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --banner-items 1,5,10
 
+# 指定聊天页图标使用第几张表情
+python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --chat-icon-item 12
+
+# 指定赞赏引导图/致谢图使用哪些表情
+python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --appreciation-guide-items 7,11,12 --appreciation-thanks-items 12,11,7
+
 # 手工设计横幅时跳过自动横幅
 python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --no-banner
+
+# 手工设计赞赏图时跳过自动赞赏图
+python3 scripts/make_stickers.py /path/to/image.png --layout 4x3 --smart-crop --no-appreciation
 
 # 启用自动去背 (⚠️ 默认关闭，仅在明确需要时使用)
 python3 scripts/make_stickers.py /path/to/image.png --remove-bg
