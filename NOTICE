@@ -1,0 +1,9 @@
+This project is based on the `wechat-sticker-maker` skill from:
+
+https://github.com/guanyang/super-publisher
+
+The upstream project is licensed under the MIT License. This version adds
+component-aware smart cropping, checkerboard previews, default detail-banner
+generation, and workflow guidance based on real WeChat sticker submission
+experience.
+
