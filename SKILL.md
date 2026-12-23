@@ -1,6 +1,11 @@
 ---
 name: wechat-sticker-maker
-description: 微信表情包制作工具。自动将六宫格、九宫格、十二宫格的原图裁剪并转换为符合微信表情包规范的格式（表情主图 240x240，聊天页图标 50x50）。
+description: 微信表情包制作与网格切图工具。自动将六宫格、九宫格、十二宫格等拼图裁剪并去底，批量导出符合微信表情开放平台规范的全套素材（240x240 表情主图、50x50 聊天页图标、750x400 详情页横幅、赞赏引导/致谢图、meta.txt 与 info.txt）。当用户需要切图制作微信表情包、去除表情底色或生成微信表情上架素材时使用。
+license: MIT
+compatibility: Requires Python 3.9+ (Pillow, numpy, rembg, onnxruntime). run.sh requires bash (macOS/Linux); Windows users can invoke python3 scripts/make_stickers.py directly.
+metadata:
+  version: "1.0.0"
+  display-name: "微信表情包制作工具"
 ---
 
 # 微信表情包制作工具 (WeChat Sticker Maker)
@@ -29,53 +34,55 @@ description: 微信表情包制作工具。自动将六宫格、九宫格、十�
 
 ### 1. 快速开始 (Quick Start)
 
-无需手动安装依赖，直接运行脚本即可。工具会自动创建虚拟环境 (`.venv`) 并安装所需依赖。
+无需手动安装依赖，直接运行脚本即可。工具会自动在 `<SKILL_DIR>/.venv` 创建虚拟环境并安装所需依赖（`<SKILL_DIR>` 为本 Skill 所在目录）。
+
+> 环境说明：`run.sh` 适用于 macOS / Linux；Windows 环境请按下方「手动安装」方式直接运行 `python3 "<SKILL_DIR>/scripts/make_stickers.py"`。首次安装依赖或使用 `--remove-bg` 下载去底模型时需要联网。
 
 ```bash
 # 基本用法：自动处理并生成
-./scripts/run.sh /path/to/your/grid_image.png
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/your/grid_image.png
 
 # 常用选项：
 # - 自动去底 (需要网络下载模型)
-./scripts/run.sh /path/to/image.png --remove-bg
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --remove-bg
 
 # - 指定布局 (例如 3x3)
-./scripts/run.sh /path/to/image.png --layout 3x3
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 3x3
 
 # - 指定输出目录
-./scripts/run.sh /path/to/image.png --output ./my_stickers
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --output ./my_stickers
 
 # - 设计排版图/非严格网格：避免平均切图导致串图
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --output ./my_stickers
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --output ./my_stickers
 
 # - 自动写入含义词
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --labels "早呀,在干嘛,亲亲,抱抱,偷看,吃饭饭,好耶,委屈屈,哭哭,晚安,收到,爱你"
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --labels "早呀,在干嘛,亲亲,抱抱,偷看,吃饭饭,好耶,委屈屈,哭哭,晚安,收到,爱你"
 
 # - 指定详情页横幅使用第几张表情
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --banner-items 1,5,10
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --banner-items 1,5,10
 
 # - 指定聊天页图标使用第几张表情，通常选正脸、少文字、少装饰的一张
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --chat-icon-item 12
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --chat-icon-item 12
 
 # - 指定赞赏引导图/致谢图使用哪些表情
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --appreciation-guide-items 7,11,12 --appreciation-thanks-items 12,11,7
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --appreciation-guide-items 7,11,12 --appreciation-thanks-items 12,11,7
 
 # - 如果要手工设计横幅，可以跳过自动横幅
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --no-banner
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --no-banner
 
 # - 如果要手工设计赞赏图，可以跳过自动赞赏图
-./scripts/run.sh /path/to/image.png --layout 4x3 --smart-crop --no-appreciation
+bash "<SKILL_DIR>/scripts/run.sh" /path/to/image.png --layout 4x3 --smart-crop --no-appreciation
 ```
 
-### 2. (可选) 手动安装
+### 2. (可选) 手动安装 / Windows 用法
 
-如果您希望手动管理环境：
+如果您希望手动管理环境或在 Windows 下运行：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python3 scripts/make_stickers.py ...
+pip install -r "<SKILL_DIR>/requirements.txt"
+python3 "<SKILL_DIR>/scripts/make_stickers.py" ...
 ```
 
 ### 3. 输出结果

@@ -54,7 +54,18 @@ def foreground_mask(arr):
     """
     lum = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
     sat = arr.max(axis=2) - arr.min(axis=2)
-    return (lum > 56) | (arr.max(axis=2) > 90) | ((sat > 30) & (lum > 40))
+
+    # Dark hair and black text outlines can be darker than the board background.
+    # Estimate that background from the image border, then keep pixels that differ
+    # enough from it even when they are not bright or saturated.
+    border = np.concatenate([arr[0, :, :], arr[-1, :, :], arr[:, 0, :], arr[:, -1, :]], axis=0)
+    bg = np.median(border.astype(np.float32), axis=0)
+    color_delta = np.linalg.norm(arr.astype(np.float32) - bg, axis=2)
+
+    if bg[1] > bg[0] * 1.25 and bg[1] > bg[2] * 1.25:
+        return color_delta > 42
+
+    return (lum > 56) | (arr.max(axis=2) > 90) | ((sat > 30) & (lum > 40)) | (color_delta > 34)
 
 
 def fill_holes(mask):
